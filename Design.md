@@ -1,4 +1,4 @@
-Project Scope and Goals
+## Project Scope and Goals
 1. Project Overview
 
 (Brief summary of what this project is about and why it exists. High-level context for readers.)
