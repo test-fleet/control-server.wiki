@@ -1,5 +1,4 @@
 ## Project Scope and Goals
-# Open Source API Synthetic Testing Platform - Project Document
 
 ## 1. Project Overview
 
