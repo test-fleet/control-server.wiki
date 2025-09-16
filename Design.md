@@ -1,4 +1,4 @@
-### Project Scope and Goals
+# Project Scope and Goals
 
 ## 1. Project Overview
 
