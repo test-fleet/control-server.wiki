@@ -1,3 +1,2 @@
-Design
 
-[[ Design/Project Scope & Goals ]]
+[[ Project Scope & Goals ]]
