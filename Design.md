@@ -161,3 +161,18 @@ graph TB
 - Test runners are stateless workers that can scale horizontally
 - All state stored in MongoDB and Redis for high availability
 - Simplifies deployment and reduces operational complexity
+
+# Tech Stack
+
+## Core Components
+- **Control Server**: Express.js + React
+- **Test Runner**: Go
+- **Database**: MongoDB
+- **Queue**: Redis
+- **Deployment**: Docker + Kubernetes
+
+## Libraries & Tools
+- **Node.js**: Express, ioredis, MongoDB driver, JWT
+- **React**: Standard CRA/Vite setup
+- **Go**: net/http, go-redis, MongoDB driver
+- **Infrastructure**: Helm charts, Docker Compose
