@@ -88,8 +88,6 @@ Build an open-source alternative to Datadog Synthetics that enables organization
 
 # System Architecture
 
-# Synthetic API Testing Platform - System Architecture
-
 ## System Overview
 
 ```mermaid
