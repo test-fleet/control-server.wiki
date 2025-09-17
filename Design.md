@@ -85,3 +85,5 @@ Build an open-source alternative to Datadog Synthetics that enables organization
 - [[OAuth 2.0 Security Best Practices](https://tools.ietf.org/html/draft-ietf-oauth-security-topics)](https://tools.ietf.org/html/draft-ietf-oauth-security-topics) - Security implementation guide
 - [[Redis Queue Patterns](https://redis.io/topics/streams-intro)](https://redis.io/topics/streams-intro) - Job queue architecture patterns
 - [[Container Security Best Practices](https://kubernetes.io/docs/concepts/security/)](https://kubernetes.io/docs/concepts/security/) - Deployment security guidelines
+
+# System Architecture
