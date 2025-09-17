@@ -97,8 +97,6 @@ graph TB
     subgraph "Control Plane"
         UI[Web Dashboard]
         CS[Control Server<br/>Node.js/Go]
-        DB[(MongoDB)]
-        RQ[(Redis Queue)]
     end
     
     subgraph "Region 1"
@@ -114,13 +112,14 @@ graph TB
         TRN[Test Runner...]
     end
     
-    OAuth[OAuth Provider]
+
+    DB[(MongoDB)]
+    RQ[(Redis Queue)]
     APIs[Target APIs]
     
     UI --> CS
     CS --> DB
     CS --> RQ
-    CS --> OAuth
     
     RQ --> TR1
     RQ --> TR2  
