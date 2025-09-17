@@ -176,3 +176,125 @@ graph TB
 - **React**: Standard CRA/Vite setup
 - **Go**: net/http, go-redis, MongoDB driver
 - **Infrastructure**: Helm charts, Docker Compose
+
+# User Flow & Data Flow Diagrams
+
+## User Flow - Test Creation & Management
+
+```mermaid
+flowchart TD
+    Start([User accesses platform]) --> Auth{Authenticated?}
+    Auth -->|No| OAuth[OAuth Login]
+    OAuth --> Domain{Domain allowed?}
+    Domain -->|No| Denied[Access Denied]
+    Domain -->|Yes| Dashboard[Dashboard]
+    Auth -->|Yes| Dashboard
+    
+    Dashboard --> CreateTest[Create New Scene]
+    CreateTest --> AddFrames[Add Test Frames]
+    AddFrames --> Configure[Configure HTTP requests]
+    Configure --> SetSchedule[Set Cron Schedule]
+    SetSchedule --> Save[Save Scene]
+    Save --> Enable[Enable Scene]
+    
+    Dashboard --> ViewResults[View Test Results]
+    ViewResults --> FilterRegion[Filter by Region]
+    ViewResults --> ViewDetails[View Detailed Results]
+    
+    Dashboard --> ManageTests[Manage Existing Tests]
+    ManageTests --> EditTest[Edit Scene/Frames]
+    ManageTests --> DisableTest[Disable Scene]
+    ManageTests --> DeleteTest[Delete Scene]
+```
+
+## Data Flow - Test Execution
+
+```mermaid
+sequenceDiagram
+    participant Scheduler as Cron Scheduler
+    participant CS as Control Server
+    participant DB as MongoDB
+    participant Redis as Redis Queue
+    participant TR as Test Runner
+    participant API as Target API
+    participant UI as Dashboard
+
+    Note over Scheduler: Every minute
+    Scheduler->>CS: Check due scenes
+    CS->>DB: Query scheduled scenes
+    DB-->>CS: Return due scenes
+    
+    CS->>DB: Fetch scene + frames data
+    DB-->>CS: Complete test definitions
+    CS->>Redis: Enqueue job with full data
+    
+    TR->>Redis: Poll for jobs
+    Redis-->>TR: Job with test data
+    
+    loop Each frame in scene
+        TR->>API: HTTP Request
+        API-->>TR: HTTP Response
+        TR->>TR: Validate response
+    end
+    
+    TR->>CS: POST /api/v1/results
+    CS->>DB: Store results
+    CS->>UI: WebSocket update
+    UI-->>UI: Refresh dashboard
+```
+
+## Data Flow - Authentication
+
+```mermaid
+sequenceDiagram
+    participant User as User Browser
+    participant React as React App
+    participant Express as Express Server
+    participant OAuth as OAuth Provider
+    participant DB as MongoDB
+
+    User->>React: Access dashboard
+    React->>Express: GET /api/auth/me
+    Express-->>React: 401 Unauthorized
+    
+    React->>Express: GET /auth/oauth
+    Express-->>React: Redirect to OAuth
+    React->>OAuth: OAuth authorization
+    OAuth-->>React: Callback with code
+    
+    React->>Express: GET /auth/callback?code=xxx
+    Express->>OAuth: Exchange code for token
+    OAuth-->>Express: User profile + access token
+    
+    Express->>Express: Validate domain restrictions
+    Express->>DB: Store/update user session
+    Express-->>React: JWT token + user info
+    
+    React->>React: Store JWT in memory
+    React->>Express: API calls with Bearer token
+```
+
+## User Flow - Test Results Monitoring
+
+```mermaid
+flowchart TD
+    Monitor([User monitors tests]) --> Dashboard[View Dashboard]
+    Dashboard --> Live{Real-time updates?}
+    Live -->|Yes| WebSocket[WebSocket connection]
+    Live -->|No| Refresh[Manual refresh]
+    
+    Dashboard --> Filter[Filter by Scene/Region]
+    Filter --> Results[View Results List]
+    Results --> Details[Click for Details]
+    Details --> HTTP[View HTTP Request/Response]
+    Details --> Timeline[View Execution Timeline]
+    Details --> Errors[View Error Details]
+    
+    Results --> Failed{Test failed?}
+    Failed -->|Yes| Investigate[Investigate Failure]
+    Failed -->|No| Continue[Continue Monitoring]
+    
+    Investigate --> Rerun[Manual Re-run]
+    Investigate --> EditTest[Edit Test Configuration]
+    Investigate --> Alert[Set up Alerts]
+```
