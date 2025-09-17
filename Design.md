@@ -298,3 +298,84 @@ flowchart TD
     Investigate --> EditTest[Edit Test Configuration]
     Investigate --> Alert[Set up Alerts]
 ```
+
+# Data Models
+
+## Scene
+- _id: ObjectId
+- name: String
+- description: String
+- cronSchedule: String
+- enabled: Boolean
+- variables: Object (key-value pairs)
+- createdAt: Date
+- updatedAt: Date
+
+## Frame
+- _id: ObjectId
+- sceneId: ObjectId
+- name: String
+- order: Number
+- enabled: Boolean
+- request: Object
+  - method: String
+  - url: String
+  - headers: Object
+  - body: Object
+  - timeout: Number
+- extractVariables: Array
+  - name: String
+  - source: String
+  - jsonPath: String
+  - required: Boolean
+- assertions: Array
+  - type: String
+  - operator: String
+  - expected: Mixed
+  - path: String
+
+## Scene Result
+- _id: ObjectId
+- sceneId: ObjectId
+- runId: String
+- executedAt: Date
+- duration: Number
+- region: String
+- runnerId: String
+- status: String
+- totalFrames: Number
+- failedFrames: Number
+- collectedVariables: Object
+
+## Frame Result
+- _id: ObjectId
+- sceneId: ObjectId
+- frameId: ObjectId
+- sceneResultId: ObjectId
+- runId: String
+- executedAt: Date
+- duration: Number
+- status: String
+- region: String
+- runnerId: String
+- response: Object
+  - statusCode: Number
+  - headers: Object
+  - body: Mixed
+  - responseTime: Number
+- extractedVariables: Object
+- assertionResults: Array
+  - type: String
+  - expected: Mixed
+  - actual: Mixed
+  - passed: Boolean
+- error: Object
+  - type: String
+  - message: String
+
+## Job (Redis Queue)
+- jobId: String
+- sceneId: String
+- runId: String
+- scene: Object (complete Scene document)
+- frames: Array (complete Frame documents)
