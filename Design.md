@@ -87,3 +87,80 @@ Build an open-source alternative to Datadog Synthetics that enables organization
 - [[Container Security Best Practices](https://kubernetes.io/docs/concepts/security/)](https://kubernetes.io/docs/concepts/security/) - Deployment security guidelines
 
 # System Architecture
+
+# Synthetic API Testing Platform - System Architecture
+
+## System Overview
+
+```mermaid
+graph TB
+    subgraph "Control Plane"
+        UI[Web Dashboard]
+        CS[Control Server<br/>Node.js/Go]
+        DB[(MongoDB)]
+        RQ[(Redis Queue)]
+    end
+    
+    subgraph "Region 1"
+        TR1[Test Runner]
+        TR2[Test Runner]
+    end
+    
+    subgraph "Region 2"
+        TR3[Test Runner]
+    end
+    
+    subgraph "Region N"
+        TRN[Test Runner...]
+    end
+    
+    OAuth[OAuth Provider]
+    APIs[Target APIs]
+    
+    UI --> CS
+    CS --> DB
+    CS --> RQ
+    CS --> OAuth
+    
+    RQ --> TR1
+    RQ --> TR2  
+    RQ --> TR3
+    RQ --> TRN
+    
+    TR1 --> APIs
+    TR2 --> APIs
+    TR3 --> APIs
+    TRN --> APIs
+    
+    TR1 --> CS
+    TR2 --> CS
+    TR3 --> CS
+    TRN --> CS
+```
+
+## Key Design Choices
+
+**MongoDB over PostgreSQL**
+- No schema migrations required during deployments
+- Flexible document structure for evolving test definitions
+- Natural fit for JSON HTTP request/response storage
+
+**Redis Job Queue**  
+- Enables horizontal scaling of test runners
+- Jobs contain complete test data (runners don't need DB access)
+- Built-in persistence and retry mechanisms
+
+**Distributed Test Runners**
+- Regional redundancy - tests continue if one region fails
+- Network diversity - catch region-specific connectivity issues  
+- Performance validation from multiple geographic locations
+
+**Centralized Control Server**
+- Single deployment per organization
+- OAuth SSO with domain restrictions
+- Cron-based scheduling pushes jobs to shared queue
+
+**Stateless Architecture**
+- Test runners are stateless workers that can scale horizontally
+- All state stored in MongoDB and Redis for high availability
+- Simplifies deployment and reduces operational complexity
