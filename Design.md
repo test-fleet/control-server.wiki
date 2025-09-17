@@ -317,6 +317,7 @@ flowchart TD
 - name: String
 - order: Number
 - enabled: Boolean
+- retries: Number
 - request: Object
   - method: String
   - url: String
