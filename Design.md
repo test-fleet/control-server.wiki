@@ -374,6 +374,17 @@ flowchart TD
   - type: String
   - message: String
 
+## User
+- _id: ObjectId
+- email: String (unique)
+- name: String
+- role: String ("admin", "user")
+- status: String ("invited", "active", "disabled")
+- invitedBy: ObjectId
+- invitedAt: Date
+- lastLoginAt: Date
+- createdAt: Date
+
 ## Job (Redis Queue)
 - jobId: String
 - sceneId: String
