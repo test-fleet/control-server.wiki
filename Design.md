@@ -393,6 +393,8 @@ flowchart TD
 - frames: Array (complete Frame documents)
 
 # Control Server Enpoints
+
+## Routes
 ```
 
 // Authentication
