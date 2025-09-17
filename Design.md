@@ -391,3 +391,47 @@ flowchart TD
 - runId: String
 - scene: Object (complete Scene document)
 - frames: Array (complete Frame documents)
+
+# Control Server Enpoints
+```
+
+// Authentication
+POST   /auth/oauth               # Initiate OAuth flow
+GET    /auth/callback            # OAuth callback
+POST   /auth/logout              # Logout
+GET    /api/v1/auth/me           # Current user info
+
+// User Management (Admin)
+GET    /api/v1/users             # List all users
+POST   /api/v1/users/invite      # Invite new user
+PUT    /api/v1/users/:id/role    # Change user role  
+PUT    /api/v1/users/:id/status  # Enable/disable user
+DELETE /api/v1/users/:id         # Delete user
+
+// Scene
+GET    /api/v1/scenes            # List all scenes
+POST   /api/v1/scenes            # Create new scene
+GET    /api/v1/scenes/:id        # Get scene details
+PUT    /api/v1/scenes/:id        # Update scene
+DELETE /api/v1/scenes/:id        # Delete scene
+POST   /api/v1/scenes/:id/execute # Trigger manual execution
+
+// Frame
+GET    /api/v1/scenes/:id/frames # List frames for scene
+POST   /api/v1/scenes/:id/frames # Add frame to scene
+GET    /api/v1/frames/:id        # Get frame details
+PUT    /api/v1/frames/:id        # Update frame
+DELETE /api/v1/frames/:id        # Delete frame
+POST   /api/v1/frames/:id/execute # Trigger manual execution of frame
+
+// Results
+GET    /api/v1/scenes/:id/results # Get results for scene
+GET    /api/v1/results/:runId     # Get all results for specific run
+GET    /api/v1/frames/:id/results # Get results for specific frame
+POST   /api/v1/results            # Submit test results (test runners)
+
+// Health
+GET    /health                   # Health check endpoint
+GET    /api/v1/status            # System status and metrics
+
+```
