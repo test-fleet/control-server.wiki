@@ -436,4 +436,7 @@ POST   /api/v1/results            # Submit test results (test runners)
 GET    /health                   # Health check endpoint
 GET    /api/v1/status            # System status and metrics
 
+// Swagger Docs
+GET    /api/v1/docs              # API docs
+
 ```
