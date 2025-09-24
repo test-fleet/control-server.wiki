@@ -398,9 +398,9 @@ flowchart TD
 ```
 
 // Authentication
-POST   /auth/oauth               # Initiate OAuth flow
-GET    /auth/callback            # OAuth callback
-POST   /auth/logout              # Logout
+POST   /api/v1/auth/oauth        # Initiate OAuth flow
+GET    /api/v1/auth/callback     # OAuth callback
+POST   /api/v1/auth/logout       # Logout
 GET    /api/v1/auth/me           # Current user info
 
 // User Management (Admin)
