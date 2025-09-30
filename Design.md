@@ -410,6 +410,11 @@ PUT    /api/v1/users/:id/role    # Change user role
 PUT    /api/v1/users/:id/status  # Enable/disable user
 DELETE /api/v1/users/:id         # Delete user
 
+// Runner Management & Heartbeat
+POST   /api/v1/runners/register  # Register a new test runner (admin)
+GET    /api/v1/runners           # Get all test runners (admin)
+POST   /api/vi/runners/heartbeat # Send test runner heartbeat (HMAC Auth)
+
 // Scene
 GET    /api/v1/scenes            # List all scenes
 POST   /api/v1/scenes            # Create new scene
